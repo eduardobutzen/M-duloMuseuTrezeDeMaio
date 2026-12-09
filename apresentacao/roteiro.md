@@ -6,7 +6,7 @@
 
 1. **Capa:** "Somos [nomes]. Fizemos o módulo de notícias do Museu Treze de Maio: a equipe publica notícias e o público lê num feed."
 2. **O que faz:** "Três partes: categorias, notícias (rascunho, publicada ou arquivada, com destaque) e o feed, que mostra só as publicadas, com busca e filtro."
-3. **Tecnologias:** "Java 17, JavaFX com telas FXML feitas no Scene Builder, Maven, MySQL acessado por JDBC e o código no GitHub."
+3. **Tecnologias:** "Java 17, JavaFX com telas FXML feitas no Scene Builder, Maven, MySQL acessado por JDBC, desenvolvido no IntelliJ e com o código no GitHub."
 4. **Camadas:** "A tela (view) chama o controller, o controller valida usando o model e chama o DAO, e o DAO faz o SQL no MySQL. A tela nunca fala direto com o banco."
 5. **Casos de uso:** "A equipe do museu cuida de categorias e notícias; o leitor consulta o feed, busca e abre a notícia." (UC = *Use Case*, caso de uso.)
 6. **DER:** "Uma notícia pertence a uma categoria; uma categoria tem várias notícias."
