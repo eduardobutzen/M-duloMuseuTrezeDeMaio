@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo de Notícias — Museu Treze de Maio</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --fundo: #f3f6ee;
+    --creme: #e8efdf;
+    --bege: #dde7cf;
+    --linha: #d7e1cb;
+    --tinta: #1f2a17;
+    --cinza: #56634b;
+    --ferrugem: #3d601f;
+    --ouro: #689f38;
+    --verde: #4f7a28;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #2f3a28;
+    font-family: "Segoe UI", "Noto Sans", system-ui, sans-serif;
+    color: var(--tinta);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    counter-reset: slide;
+  }
+  .slide {
+    counter-increment: slide;
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    background: var(--fundo);
+    padding: 48px 80px 70px;
+    margin: 24px auto;
+    break-after: page;
+    page-break-after: always;
+  }
+  @media print {
+    body { background: none; }
+    .slide { margin: 0; }
+  }
+  .slide::after {
+    content: counter(slide);
+    position: absolute;
+    right: 80px;
+    bottom: 28px;
+    font-size: 15px;
+    color: var(--cinza);
+  }
+  .slide.escuro::after { content: none; }
+
+  .kicker {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ferrugem);
+    margin: 0 0 8px;
+  }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; }
+  h2 { font-size: 42px; line-height: 1.15; margin-bottom: 24px; }
+  p { margin: 0; }
+  .lead { font-size: 23px; line-height: 1.5; color: var(--tinta); }
+  .sm { font-size: 17px; line-height: 1.5; color: var(--cinza); }
+
+  ul.lista { margin: 0; padding: 0; list-style: none; }
+  ul.lista li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 21px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  ul.lista li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 11px;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    background: var(--ouro);
+  }
+  ul.lista.check li::before {
+    content: "✓";
+    background: none;
+    width: auto; height: auto;
+    top: 0;
+    color: var(--verde);
+    font-weight: 700;
+  }
+  ul.lista.compacta li { font-size: 18px; margin-bottom: 8px; }
+
+  .cols { display: flex; gap: 40px; }
+  .cols > * { flex: 1; min-width: 0; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .card h3 {
+    font-size: 22px;
+    margin: 0 0 12px;
+    color: var(--ferrugem);
+  }
+  .card .num {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ouro);
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+  }
+
+  code, pre { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
+  code.inline {
+    background: var(--bege);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: .9em;
+  }
+  pre.code {
+    margin: 0;
+    background: var(--tinta);
+    color: #e8efdf;
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    white-space: pre;
+    overflow: hidden;
+  }
+  pre.code .k { color: #e2b05a; }
+  pre.code .s { color: #a9cf8f; }
+  pre.code .a { color: #e8906a; }
+  pre.code .c { color: #8f9c83; font-style: italic; }
+  pre.code .hl {
+    background: rgba(104,159,56,.28);
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px rgba(104,159,56,.28);
+  }
+  .arquivo {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    color: var(--cinza);
+    margin-bottom: 8px;
+  }
+
+  .tela {
+    border-radius: 10px;
+    border: 1px solid var(--linha);
+    box-shadow: 0 14px 40px rgba(31,42,23,.18);
+    display: block;
+    background: #fff;
+  }
+  .legenda { font-size: 15px; color: var(--cinza); margin-top: 10px; }
+
+  .nota {
+    border-left: 4px solid var(--ouro);
+    background: #fff;
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  /* ---------- capa ---------- */
+  .escuro {
+    background: linear-gradient(135deg, #1f2a17 0%, #2f4a18 100%);
+    color: #f3f6ee;
+  }
+  .capa { display: flex; align-items: center; padding: 0 0 0 80px; }
+  .capa .texto { width: 820px; flex: none; }
+  .capa .barra { width: 64px; height: 6px; background: var(--ouro); border-radius: 3px; margin-bottom: 28px; }
+  .capa h1 { font-size: 58px; line-height: 1.08; margin-bottom: 20px; }
+  .capa .sub { font-size: 24px; color: #dde7cf; margin-bottom: 44px; }
+  .capa .meta { font-size: 18px; line-height: 1.7; color: #dde7cf; }
+  .capa .meta b { color: #fff; }
+  .capa .img {
+    position: absolute;
+    right: -120px;
+    top: 120px;
+    width: 720px;
+    transform: rotate(-3deg);
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  }
+
+  /* ---------- diagramas ---------- */
+  .camadas { display: flex; flex-direction: column; gap: 0; width: 560px; }
+  .camada {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-left: 6px solid var(--ferrugem);
+    border-radius: 10px;
+    padding: 14px 20px;
+  }
+  .camada .nome { font-weight: 700; font-size: 20px; width: 130px; flex: none; }
+  .camada .desc { font-size: 16px; color: var(--cinza); line-height: 1.4; }
+  .seta { text-align: center; color: var(--ouro); font-size: 22px; line-height: 30px; width: 560px; }
+  .camada.banco { border-left-color: var(--ouro); background: var(--creme); }
+
+  .er { display: flex; align-items: flex-start; gap: 0; }
+  .tabela {
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 15.5px;
+    min-width: 300px;
+  }
+  .tabela .tit {
+    background: var(--tinta);
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    padding: 10px 16px;
+    font-size: 17px;
+  }
+  .tabela .col {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 16px;
+    border-top: 1px solid var(--creme);
+    font-family: Consolas, monospace;
+  }
+  .tabela .col .t { color: var(--cinza); }
+  .tabela .col.pk span:first-child { font-weight: 700; text-decoration: underline; }
+  .tabela .col.fk span:first-child { color: var(--ferrugem); font-weight: 700; }
+  .relacao { width: 150px; padding-top: 64px; text-align: center; font-size: 15px; color: var(--cinza); }
+  .relacao .linha { position: relative; height: 2px; background: var(--ferrugem); margin: 8px 0; }
+  .relacao .card1, .relacao .cardn { padding: 0 12px; display: flex; justify-content: space-between; font-weight: 700; color: var(--ferrugem); font-size: 17px; }
+
+  .estados { display: flex; align-items: center; gap: 0; margin: 10px 0 40px; }
+  .estado {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    padding: 20px 22px;
+    text-align: center;
+  }
+  .estado .pill {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 19px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .estado .o { font-size: 17px; color: var(--cinza); line-height: 1.4; }
+  .pill.r { background: var(--bege); color: var(--tinta); }
+  .pill.p { background: var(--verde); color: #fff; }
+  .pill.a { background: var(--cinza); color: #fff; }
+  .estados .seta2 { width: 60px; text-align: center; font-size: 30px; color: var(--ouro); flex: none; }
+
+  .passos {
+    counter-reset: passo;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 26px 40px;
+  }
+  .passo {
+    counter-increment: passo;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .passo::before {
+    content: counter(passo);
+    flex: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--ferrugem);
+    color: #fff;
+    font-weight: 700;
+    font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .passo b { display: block; }
+  .passo span { color: var(--cinza); font-size: 17px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip {
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    padding: 16px 20px;
+    width: calc(50% - 6px);
+  }
+  .chip b { display: block; font-size: 22px; margin-bottom: 4px; }
+  .chip span { font-size: 16px; color: var(--cinza); }
+
+  .pilares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
+  .pilar { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; }
+  .pilar b { display: block; color: var(--ferrugem); font-size: 17px; margin-bottom: 4px; }
+  .pilar span { font-size: 14.5px; color: var(--cinza); line-height: 1.4; display: block; }
+
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; }
+  svg .mono { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA -->
+<section class="slide escuro capa">
+  <div class="texto">
+    <div class="barra"></div>
+    <h1>Módulo de Notícias do Museu Treze de Maio</h1>
+    <p class="sub">Cadastro, publicação e feed de notícias do museu</p>
+    <p class="meta">
+      <b>Eduardo Butzen · Vitor Dorneles</b><br>
+      Laboratório de Desenvolvimento de Software · UFN · 2026/2<br>
+      09/12/2026
+    </p>
+  </div>
+</section>
+
+<!-- 3. FUNCIONALIDADES -->
+<section class="slide">
+  <p class="kicker">Escopo</p>
+  <h2>O que o sistema faz</h2>
+  <div class="cols" style="gap:24px">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>Categorias</h3>
+      <ul class="lista compacta">
+        <li>Cadastrar, editar e excluir</li>
+        <li>Lista em ordem alfabética</li>
+        <li>Nome obrigatório e único</li>
+        <li>Não exclui categoria que tem notícias</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>Notícias</h3>
+      <ul class="lista compacta">
+        <li>Título, resumo, texto, capa, categoria, autor e data</li>
+        <li>Situação: rascunho, publicada ou arquivada</li>
+        <li>Marcar como destaque</li>
+        <li>Tabela com filtro por situação</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>Feed</h3>
+      <ul class="lista compacta">
+        <li>Só notícias publicadas, da mais recente para a mais antiga</li>
+        <li>Destaques no topo</li>
+        <li>Busca por palavra-chave e filtro por categoria</li>
+        <li>Notícia completa ao clicar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TECNOLOGIAS -->
+<section class="slide">
+  <p class="kicker">Tecnologias</p>
+  <h2>Com o que foi feito</h2>
+  <div class="cols" style="gap:56px">
+    <div class="chips">
+      <div class="chip"><b>Java 17</b><span>Linguagem única do projeto</span></div>
+      <div class="chip"><b>JavaFX 21</b><span>Telas em FXML + CSS</span></div>
+      <div class="chip"><b>Maven</b><span>Dependências e execução</span></div>
+      <div class="chip"><b>MySQL 8</b><span>Banco <code class="inline">museu_noticias</code></span></div>
+      <div class="chip"><b>JDBC</b><span>Acesso com <code class="inline">PreparedStatement</code></span></div>
+      <div class="chip"><b>GitHub</b><span>Repositório público</span></div>
+    </div>
+    <div>
+      <p class="kicker">Requisitos técnicos atendidos</p>
+      <ul class="lista check compacta">
+        <li>Desenvolvido só em Java, com interface JavaFX</li>
+        <li>Maven como gerenciador de dependências</li>
+        <li>Camadas <code class="inline">model</code>, <code class="inline">view</code>, <code class="inline">controller</code> e <code class="inline">dao</code></li>
+        <li>Encapsulamento, herança, polimorfismo e classe abstrata</li>
+        <li>Nenhum valor digitado é concatenado no SQL</li>
+        <li>Credenciais em <code class="inline">db.properties</code>, fora do código</li>
+        <li>Script SQL com criação e carga inicial + README</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ARQUITETURA -->
+<section class="slide">
+  <p class="kicker">Arquitetura</p>
+  <h2>Organização em camadas</h2>
+  <div class="cols" style="gap:56px;align-items:flex-start">
+    <div style="flex:none;width:560px">
+      <div class="camadas">
+        <div class="camada"><div class="nome">View</div><div class="desc">Telas <code class="inline">.fxml</code> e estilo <code class="inline">museu.css</code></div></div>
+        <div class="seta">↓</div>
+        <div class="camada"><div class="nome">Controller</div><div class="desc">Recebe os eventos da tela, chama a validação e o DAO</div></div>
+        <div class="seta">↓</div>
+        <div class="camada"><div class="nome">DAO</div><div class="desc">SQL com <code class="inline">PreparedStatement</code>; monta os objetos do model</div></div>
+        <div class="seta">↓</div>
+        <div class="camada banco"><div class="nome">MySQL</div><div class="desc">Tabelas <code class="inline">categoria</code> e <code class="inline">noticia</code></div></div>
+      </div>
+      <p class="legenda">O <b>model</b> (Entidade, Categoria, Noticia) circula entre as camadas.</p>
+    </div>
+    <div>
+      <div class="arquivo">src/main/java/trab/ufn/museu/</div>
+<pre class="code" style="font-size:15px">model/
+  Entidade.java      <span class="c">// abstrata</span>
+  Categoria.java
+  Noticia.java
+controller/
+  CadastroController.java  <span class="c">// abstrata</span>
+  GerenciarCategoriasController.java
+  GerenciarNoticiasController.java
+  FeedController.java
+  CardNoticiaController.java
+  NoticiaDetalheController.java
+  PrincipalController.java
+dao/
+  CategoriaDAO.java
+  NoticiaDAO.java
+util/
+  Conexao.java   Formatos.java
+App.java   Main.java</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CASOS DE USO -->
+<section class="slide">
+  <p class="kicker">Análise</p>
+  <h2 style="margin-bottom:18px">Casos de uso</h2>
+  <div class="cols" style="gap:48px;align-items:flex-start">
+    <div style="flex:none;width:400px">
+      <img class="tela" src="img/casos-de-uso.png" style="height:500px;width:auto;margin:0 auto" alt="Diagrama de casos de uso">
+    </div>
+    <div style="padding-top:12px">
+      <p class="kicker">Equipe do museu</p>
+      <ul class="lista compacta" style="margin-bottom:22px">
+        <li>UC01 Manter categorias</li>
+        <li>UC02 Cadastrar notícia</li>
+        <li>UC03 Editar notícia (publicar, arquivar, destacar)</li>
+        <li>UC04 Excluir notícia</li>
+      </ul>
+      <p class="kicker">Leitor (pesquisadores e comunidade)</p>
+      <ul class="lista compacta" style="margin-bottom:22px">
+        <li>UC05 Consultar feed</li>
+        <li>UC06 Buscar e filtrar e UC07 Visualizar notícia completa estendem o UC05</li>
+      </ul>
+      <div class="nota">A equipe do museu <b>herda</b> o ator Leitor: também pode fazer tudo o que o leitor faz.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DER CONCEITUAL -->
+<section class="slide">
+  <p class="kicker">Banco de dados</p>
+  <h2 style="margin-bottom:18px">Modelo conceitual (DER)</h2>
+  <div style="display:flex;justify-content:center">
+    <img class="tela" src="img/der-conceitual.png" style="height:490px;width:auto" alt="Modelo conceitual">
+  </div>
+</section>
+
+<!-- 8. MODELO LOGICO -->
+<section class="slide">
+  <p class="kicker">Banco de dados</p>
+  <h2 style="margin-bottom:18px">Modelo lógico</h2>
+  <div class="cols" style="gap:56px;align-items:flex-start">
+    <div style="flex:none;width:340px">
+      <img class="tela" src="img/modelo-logico.png" style="height:500px;width:auto" alt="Modelo lógico">
+    </div>
+    <div style="padding-top:12px">
+      <p class="kicker">O banco também protege as regras</p>
+      <ul class="lista compacta">
+        <li><code class="inline">UNIQUE</code>: não existem duas categorias com o mesmo nome</li>
+        <li><code class="inline">CHECK</code>: situação só pode ser Rascunho, Publicada ou Arquivada</li>
+        <li><code class="inline">FOREIGN KEY</code>: toda notícia tem uma categoria, e categoria com notícias não pode ser excluída</li>
+        <li><code class="inline">NOT NULL</code> nos campos obrigatórios; imagem e data de publicação são opcionais</li>
+      </ul>
+      <div class="nota" style="margin-top:18px">
+        <b>Carga inicial</b> (<code class="inline">sql/museu_noticias.sql</code>): 5 categorias e 5 notícias de exemplo, em todas as situações.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. POO -->
+<section class="slide">
+  <p class="kicker">Orientação a objetos</p>
+  <h2 style="margin-bottom:18px">Herança e classes abstratas</h2>
+  <div style="display:flex;justify-content:center">
+    <img class="tela" src="img/heranca.png" style="height:500px;width:auto" alt="Diagrama de classes: herança e classes abstratas">
+  </div>
+</section>
+
+<!-- 9. CODIGO: CONTROLLER -->
+<section class="slide">
+  <p class="kicker">Código · controller</p>
+  <h2>Salvar: validar, inserir ou editar</h2>
+  <div class="cols" style="gap:40px;align-items:flex-start">
+    <div style="flex:none;width:763px">
+      <div class="arquivo">controller/GerenciarCategoriasController.java</div>
+      <img src="img/onsalvar.png" style="width:763px;display:block;border-radius:12px" alt="Código do onSalvar">
+    </div>
+    <div style="padding-top:28px">
+      <ul class="lista compacta">
+        <li><code class="inline">validar()</code> antes de gravar</li>
+        <li><code class="inline">isNova()</code> decide: inserir ou editar</li>
+        <li>Erro de validação e erro do banco têm mensagens diferentes</li>
+        <li>Mensagens herdadas de <code class="inline">CadastroController</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CODIGO: DAO -->
+<section class="slide">
+  <p class="kicker">Código · dao</p>
+  <h2>Feed com PreparedStatement</h2>
+  <div class="cols" style="gap:40px;align-items:flex-start">
+    <div style="flex:none;width:566px">
+      <div class="arquivo">dao/NoticiaDAO.java</div>
+      <img src="img/listarfeed.png" style="width:566px;display:block;border-radius:12px" alt="Código do listarFeed">
+    </div>
+    <div style="padding-top:28px">
+      <ul class="lista compacta">
+        <li>Valores entram por <code class="inline">?</code>: sem SQL Injection</li>
+        <li>Só notícias publicadas</li>
+        <li>Busca no título, resumo e texto; categoria opcional</li>
+        <li>Mais recentes primeiro</li>
+        <li><code class="inline">try</code>-with-resources fecha a conexão</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12. CODIGO: FEED CONTROLLER - CARREGAR -->
+<section class="slide">
+  <p class="kicker">Código · controller</p>
+  <h2>Montando o feed</h2>
+  <div class="cols" style="gap:40px;align-items:flex-start">
+    <div style="flex:none;width:710px">
+      <div class="arquivo">controller/FeedController.java</div>
+      <img src="img/carregar.png" style="width:710px;display:block;border-radius:12px" alt="Código do carregar">
+    </div>
+    <div style="padding-top:28px">
+      <ul class="lista compacta">
+        <li>Uma consulta, dois tipos de cartão</li>
+        <li>Destaque vai para a faixa do topo</li>
+        <li>Sem destaque, a faixa some</li>
+        <li>Buscar, filtrar e Limpar chamam <code class="inline">carregar()</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 13. CODIGO: FEED CONTROLLER - CARTOES -->
+<section class="slide">
+  <p class="kicker">Código · controller</p>
+  <h2>Cartões e avisos do feed</h2>
+  <div class="arquivo">controller/FeedController.java</div>
+  <img src="img/criarcard.png" style="width:1000px;display:block;border-radius:12px;margin-bottom:28px" alt="Código do criarCard e mostrarAviso">
+  <ul class="lista compacta">
+    <li><code class="inline">criarCard</code>: carrega o <code class="inline">.fxml</code> do cartão e passa a notícia ao controller</li>
+    <li><code class="inline">mostrarAviso</code>: lista vazia ou erro no banco</li>
+  </ul>
+</section>
+
+<!-- 18. FIM -->
+<section class="slide escuro" style="display:flex;flex-direction:column;justify-content:center;padding-left:80px">
+  <div style="width:64px;height:6px;background:#689f38;border-radius:3px;margin-bottom:28px"></div>
+  <h1 style="font-size:64px;margin-bottom:18px">Obrigado!</h1>
+  <p style="font-size:26px;color:#dde7cf;margin-bottom:48px">Perguntas?</p>
+  <p style="font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#689f38;font-weight:700;margin-bottom:8px">Código-fonte</p>
+  <p style="font-family:Consolas,monospace;font-size:24px">github.com/eduardobutzen/M-duloMuseuTrezeDeMaio</p>
+</section>
+
+<script>
+  // Realce simples de sintaxe Java nos blocos de código
+  const KW = /\b(public|private|protected|static|final|abstract|class|extends|return|if|else|new|void|boolean|int|throws|throw|try|catch|for|null|while)\b/g;
+  document.querySelectorAll("pre.code").forEach(pre => {
+    const walk = node => {
+      node.childNodes.forEach(n => {
+        if (n.nodeType === 3) {
+          const esc = n.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          const html = esc.replace(/((?<!:)\/\/[^\n]*|#[^\n]*)|("(?:[^"\\\n]|\\.)*")|(@\w+)|\b(public|private|protected|static|final|abstract|class|extends|return|if|else|new|void|boolean|int|throws|throw|try|catch|for|null|while)\b/g,
+            (m, c, s, a, k) => c ? `<span class="c">${c}</span>` : s ? `<span class="s">${s}</span>` : a ? `<span class="a">${a}</span>` : `<span class="k">${k}</span>`);
+          const span = document.createElement("span");
+          span.innerHTML = html;
+          n.replaceWith(...span.childNodes);
+        } else if (n.nodeType === 1 && !n.classList.contains("c")) {
+          walk(n);
+        }
+      });
+    };
+    walk(pre);
+  });
+</script>
+</body>
+</html>
