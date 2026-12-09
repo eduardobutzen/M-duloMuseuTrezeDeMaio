@@ -1,14 +1,14 @@
 .root {
-    -museu-fundo:        #f6f1ea;    -museu-superficie:   #ffffff;    -museu-borda:        #e3d9cd;
-    -museu-texto:        #2b211c;    -museu-texto-suave:  #6b5d54;
-    -museu-primaria:     #8a3b1e;    -museu-primaria-hover: #a24a28;
-    -museu-acento:       #c8932f;    -museu-topo:         #2b211c;
+    -museu-fundo:        #f3f6ee;    -museu-superficie:   #ffffff;    -museu-borda:        #d7e1cb;
+    -museu-texto:        #1f2a17;    -museu-texto-suave:  #56634b;
+    -museu-primaria:     #3d601f;    -museu-primaria-hover: #4f7a28;
+    -museu-acento:       #689f38;    -museu-topo:         #2c4716;
     -museu-perigo:       #a12a2a;
 
     -fx-accent: -museu-primaria;
     -fx-focus-color: -museu-primaria;
-    -fx-faint-focus-color: #8a3b1e22;
-    -fx-selection-bar-non-focused: #e9dccd;
+    -fx-faint-focus-color: #3d601f22;
+    -fx-selection-bar-non-focused: #dde7cf;
 
     -fx-font-size: 13px;
     -fx-text-fill: -museu-texto;
@@ -73,7 +73,7 @@
 }
 
 .marca {
-    -fx-text-fill: #f6f1ea;
+    -fx-text-fill: #f3f6ee;
     -fx-font-size: 17px;
     -fx-font-weight: bold;
 }
@@ -85,7 +85,7 @@
 
 .nav {
     -fx-background-color: transparent;
-    -fx-text-fill: #e8ddd0;
+    -fx-text-fill: #dce6d0;
     -fx-background-radius: 6;
     -fx-padding: 6 12;
     -fx-cursor: hand;
@@ -124,7 +124,7 @@
 }
 
 .secundario:hover {
-    -fx-background-color: #f1e9df;
+    -fx-background-color: #e8efdf;
 }
 
 .perigo {
@@ -162,7 +162,7 @@
 }
 
 .fundo-login {
-    -fx-background-color: linear-gradient(to bottom right, #2b211c, #5a2a17);
+    -fx-background-color: linear-gradient(to bottom right, #1f2a17, #3d601f);
 }
 
 .cartao-login {
@@ -187,7 +187,7 @@
 
 .card:hover {
     -fx-border-color: -museu-acento;
-    -fx-effect: dropshadow(gaussian, rgba(43, 33, 28, 0.15), 12, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 23, 0.15), 12, 0, 0, 3);
 }
 
 .card-destaque {
@@ -196,12 +196,12 @@
 }
 
 .capa {
-    -fx-background-color: #e9dccd;
+    -fx-background-color: #dde7cf;
     -fx-background-radius: 8;
 }
 
 .capa-vazia {
-    -fx-text-fill: #a8968a;
+    -fx-text-fill: #8f9c83;
     -fx-font-size: 11px;
 }
 
@@ -258,7 +258,7 @@
 .table-view .column-header,
 .table-view .column-header-background,
 .table-view .filler {
-    -fx-background-color: #f1e9df;
+    -fx-background-color: #e8efdf;
 }
 
 .table-view .column-header .label {
