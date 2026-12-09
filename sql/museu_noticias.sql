@@ -31,29 +31,22 @@ VALUES
     ('Eventos'),
     ('Acervo'),
     ('Comunidade'),
-    ('Oficinas');
+    ('Oficinas'),
+    ('Datas Comemorativas');
 
-INSERT INTO noticia (titulo, resumo, texto, situacao, destaque, data_publicacao, autor, categoria_id)
+INSERT INTO noticia (titulo, resumo, texto, imagem, situacao, destaque, data_publicacao, autor, categoria_id)
 VALUES
-    ('Nova exposição sobre os clubes sociais negros',
-     'Mostra reúne fotografias e documentos da vida associativa da comunidade negra.',
-     'O museu inaugura uma exposição com fotografias, atas e convites de bailes. A visitação é gratuita, de terça a sábado.',
-     'Publicada', TRUE, '2026-12-01', 'Ana Souza', 1),
-    ('Oficina de turbantes abre inscrições',
-     'Atividade gratuita ensina técnicas de amarração e a história do turbante.',
-     'Além das técnicas de amarração, o encontro aborda o significado cultural do turbante. As vagas são limitadas.',
-     'Publicada', FALSE, '2026-11-28', 'Ana Souza', 5),
-    ('Acervo recebe doação de fotografias de família',
-     'Imagens das décadas de 1950 e 1960 passam por catalogação.',
-     'O material está sendo higienizado e catalogado e deve ficar disponível para pesquisa no próximo semestre.',
-     'Publicada', FALSE, '2026-11-10', 'Ana Souza', 3),
-    ('Mutirão de digitalização do acervo',
-     'Chamada para voluntários.',
+    ('Livros Históricos',
+     'Livros.',
+     'Teste',
+     'imagens/livros-historicos.jpg', 'Publicada', FALSE, '2026-11-10', 'Vitor', 3),
+    ('Teste',
+     'teste',
      'Texto em elaboração: definir datas e vagas antes de publicar.',
-     'Rascunho', FALSE, NULL, 'Ana Souza', 4),
+     NULL, 'Publicada', TRUE, '2026-12-05', 'Vitor e Eduardo', 4),
     ('Horário especial no feriado',
      'Aviso sobre o funcionamento do museu no feriado.',
      'Aviso já vencido, mantido como histórico.',
-     'Arquivada', FALSE, '2026-09-05', 'Ana Souza', 2);
+     'imagens/horario-feriado.jpg', 'Arquivada', FALSE, '2026-09-05', 'Eduardo', 2);
 
 SHOW TABLES;
