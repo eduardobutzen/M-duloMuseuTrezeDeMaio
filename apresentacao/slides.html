@@ -302,6 +302,21 @@
   .chip b { display: block; font-size: 22px; margin-bottom: 4px; }
   .chip span { font-size: 16px; color: var(--cinza); }
 
+  .techs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 30px; }
+  .tech {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    padding: 22px 20px;
+    min-height: 170px;
+  }
+  .tech > img, .tech > svg { width: 72px; height: 72px; flex: none; object-fit: contain; }
+  .tech b { display: block; font-size: 23px; margin-bottom: 4px; }
+  .tech span { font-size: 16px; color: var(--cinza); line-height: 1.35; }
+
   .pilares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
   .pilar { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; }
   .pilar b { display: block; color: var(--ferrugem); font-size: 17px; margin-bottom: 4px; }
@@ -369,27 +384,20 @@
 <section class="slide">
   <p class="kicker">Tecnologias</p>
   <h2>Com o que foi feito</h2>
-  <div class="cols" style="gap:56px">
-    <div class="chips">
-      <div class="chip"><b>Java 17</b><span>Linguagem única do projeto</span></div>
-      <div class="chip"><b>JavaFX 21</b><span>Telas em FXML + CSS</span></div>
-      <div class="chip"><b>Maven</b><span>Dependências e execução</span></div>
-      <div class="chip"><b>MySQL 8</b><span>Banco <code class="inline">museu_noticias</code></span></div>
-      <div class="chip"><b>JDBC</b><span>Acesso com <code class="inline">PreparedStatement</code></span></div>
-      <div class="chip"><b>GitHub</b><span>Repositório público</span></div>
+  <div class="techs">
+    <div class="tech"><img src="img/logos/java.svg" alt=""><div><b>Java 17</b><span>Linguagem única do projeto</span></div></div>
+    <div class="tech">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5382a1"/><text x="32" y="43" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Segoe UI, sans-serif">FX</text><rect x="14" y="50" width="36" height="5" rx="2.5" fill="#f89820"/></svg>
+      <div><b>JavaFX 21</b><span>Telas em FXML + CSS</span></div>
     </div>
-    <div>
-      <p class="kicker">Requisitos técnicos atendidos</p>
-      <ul class="lista check compacta">
-        <li>Desenvolvido só em Java, com interface JavaFX</li>
-        <li>Maven como gerenciador de dependências</li>
-        <li>Camadas <code class="inline">model</code>, <code class="inline">view</code>, <code class="inline">controller</code> e <code class="inline">dao</code></li>
-        <li>Encapsulamento, herança, polimorfismo e classe abstrata</li>
-        <li>Nenhum valor digitado é concatenado no SQL</li>
-        <li>Credenciais em <code class="inline">db.properties</code>, fora do código</li>
-        <li>Script SQL com criação e carga inicial + README</li>
-      </ul>
+    <div class="tech"><img src="img/logos/scenebuilder.png" alt=""><div><b>Scene Builder</b><span>Desenho das telas FXML</span></div></div>
+    <div class="tech"><img src="img/logos/maven.svg" alt=""><div><b>Maven</b><span>Dependências e execução</span></div></div>
+    <div class="tech"><img src="img/logos/mysql.svg" alt=""><div><b>MySQL 8</b><span>Banco <code class="inline">museu_noticias</code></span></div></div>
+    <div class="tech">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="14" rx="22" ry="8" fill="#689f38"/><path d="M10 14v36c0 4.4 9.8 8 22 8s22-3.6 22-8V14c0 4.4-9.8 8-22 8s-22-3.6-22-8z" fill="#3d601f"/><path d="M10 26c0 4.4 9.8 8 22 8s22-3.6 22-8M10 38c0 4.4 9.8 8 22 8s22-3.6 22-8" fill="none" stroke="#689f38" stroke-width="2.5"/></svg>
+      <div><b>JDBC</b><span>Acesso com <code class="inline">PreparedStatement</code></span></div>
     </div>
+    <div class="tech"><img src="img/logos/github.svg" alt=""><div><b>GitHub</b><span>Repositório público</span></div></div>
   </div>
 </section>
 
@@ -486,7 +494,7 @@ App.java   Main.java</pre>
         <li><code class="inline">NOT NULL</code> nos campos obrigatórios; imagem e data de publicação são opcionais</li>
       </ul>
       <div class="nota" style="margin-top:18px">
-        <b>Carga inicial</b> (<code class="inline">sql/museu_noticias.sql</code>): 5 categorias e 5 notícias de exemplo, em todas as situações.
+        <b>Carga inicial</b> (<code class="inline">sql/museu_noticias.sql</code>): 6 categorias e 3 notícias de exemplo (publicada, publicada em destaque e arquivada), duas com imagem de capa.
       </div>
     </div>
   </div>
