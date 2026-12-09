@@ -1,0 +1,30 @@
+@startuml
+title Casos de uso — Módulo de Notícias do Museu Treze de Maio
+left to right direction
+skinparam defaultFontName Helvetica
+skinparam actorStyle awesome
+
+actor "Leitor\n(pesquisadores e comunidade)" as Leitor
+actor "Equipe do museu" as Equipe
+
+Equipe -|> Leitor
+
+rectangle "Módulo de Notícias" {
+  usecase "UC01\nManter categorias" as UC01
+  usecase "UC02\nCadastrar notícia" as UC02
+  usecase "UC03\nEditar notícia\n(publicar, arquivar, destacar)" as UC03
+  usecase "UC04\nExcluir notícia" as UC04
+  usecase "UC05\nConsultar feed" as UC05
+  usecase "UC06\nBuscar e filtrar notícias" as UC06
+  usecase "UC07\nVisualizar notícia completa" as UC07
+}
+
+Equipe --> UC01
+Equipe --> UC02
+Equipe --> UC03
+Equipe --> UC04
+
+Leitor --> UC05
+UC06 .> UC05 : <<extend>>
+UC07 .> UC05 : <<extend>>
+@enduml

@@ -1,0 +1,39 @@
+@startdot
+graph DER {
+  graph [layout=neato, overlap=false, splines=true, fontname="Helvetica", label="Modelo conceitual (DER) — Módulo de Notícias do Museu Treze de Maio", labelloc=t, fontsize=16]
+  node [fontname="Helvetica", fontsize=12]
+  edge [fontname="Helvetica", fontsize=12]
+
+  CATEGORIA [shape=box, style=bold, label="CATEGORIA", pos="0,0!"]
+  PERTENCE  [shape=diamond, label="pertence", pos="3.2,0!"]
+  NOTICIA   [shape=box, style=bold, label="NOTÍCIA", pos="6.4,0!"]
+
+  c_id   [shape=ellipse, label=<<U>id</U>>, pos="-1.3,1.1!"]
+  c_nome [shape=ellipse, label="nome", pos="-1.3,-1.1!"]
+
+  n_id        [shape=ellipse, label=<<U>id</U>>, pos="6.4,2.4!"]
+  n_titulo    [shape=ellipse, label="título", pos="8.2,2.0!"]
+  n_resumo    [shape=ellipse, label="resumo", pos="9.4,1.1!"]
+  n_texto     [shape=ellipse, label="texto", pos="9.8,0!"]
+  n_imagem    [shape=ellipse, label="imagem (0,1)", pos="9.4,-1.1!"]
+  n_situacao  [shape=ellipse, label="situação", pos="8.2,-2.0!"]
+  n_destaque  [shape=ellipse, label="destaque", pos="6.4,-2.4!"]
+  n_data      [shape=ellipse, label="data_publicação (0,1)", pos="4.4,-2.1!"]
+  n_autor     [shape=ellipse, label="autor", pos="4.6,2.1!"]
+
+  CATEGORIA -- PERTENCE [label="(1,1)"]
+  PERTENCE -- NOTICIA   [label="(0,n)"]
+
+  CATEGORIA -- c_id
+  CATEGORIA -- c_nome
+  NOTICIA -- n_id
+  NOTICIA -- n_titulo
+  NOTICIA -- n_resumo
+  NOTICIA -- n_texto
+  NOTICIA -- n_imagem
+  NOTICIA -- n_situacao
+  NOTICIA -- n_destaque
+  NOTICIA -- n_data
+  NOTICIA -- n_autor
+}
+@enddot

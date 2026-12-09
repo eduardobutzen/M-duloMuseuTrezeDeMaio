@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="trab.ufn.museu.controller.CardNoticiaController"
+      styleClass="card, card-destaque"
+      stylesheets="@../css/museu.css"
+      spacing="8" prefWidth="320" minWidth="320" maxWidth="320"
+      onMouseClicked="#onAbrir">
+    <padding><Insets top="10" right="10" bottom="14" left="10"/></padding>
+
+    <StackPane styleClass="capa" prefHeight="160" minHeight="160" maxHeight="160">
+        <Label fx:id="lblSemImagem" text="sem imagem" styleClass="capa-vazia"/>
+        <ImageView fx:id="imgCapa" fitWidth="300" fitHeight="160" preserveRatio="true"/>
+    </StackPane>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="DESTAQUE" styleClass="tag-destaque"/>
+        <Label fx:id="lblCategoria" text="EVENTOS" styleClass="tag-categoria"/>
+    </HBox>
+    <Label fx:id="lblTitulo" text="Museu celebra o 13 de Maio com programação aberta à comunidade"
+           styleClass="card-titulo" wrapText="true"/>
+    <Label fx:id="lblAutorData" text="Por Carlos Lima · 01/12/2026" styleClass="meta"/>
+</VBox>

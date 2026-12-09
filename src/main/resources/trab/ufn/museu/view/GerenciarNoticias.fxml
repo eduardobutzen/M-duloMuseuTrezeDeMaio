@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="trab.ufn.museu.controller.GerenciarNoticiasController"
+            styleClass="tela"
+            stylesheets="@../css/museu.css"
+            prefWidth="1100" prefHeight="660">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="20" right="24" bottom="12" left="24"/></padding>
+            <Label text="Gerenciar notícias" styleClass="titulo-tela"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Situação:" styleClass="rotulo"/>
+            <ComboBox fx:id="cmbFiltroSituacao" promptText="Todas" prefWidth="160"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <padding><Insets left="24" right="24" bottom="12"/></padding>
+
+            <VBox>
+                <padding><Insets right="12"/></padding>
+                <TableView fx:id="tblNoticias" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colTitulo"         text="Título"    prefWidth="200"/>
+                        <TableColumn fx:id="colCategoria"      text="Categoria" prefWidth="100"/>
+                        <TableColumn fx:id="colSituacao"       text="Situação"  prefWidth="90"/>
+                        <TableColumn fx:id="colDestaque"       text="Destaque"  prefWidth="70"/>
+                        <TableColumn fx:id="colDataPublicacao" text="Publicação" prefWidth="90"/>
+                    </columns>
+                    <placeholder><Label text="Nenhuma notícia cadastrada." styleClass="meta"/></placeholder>
+                </TableView>
+            </VBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="rolagem">
+                <VBox spacing="10">
+                    <padding><Insets left="16" right="4"/></padding>
+
+                    <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="90" prefWidth="90"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Título"     styleClass="rotulo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTitulo"                 GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Categoria"  styleClass="rotulo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbCategoria" maxWidth="Infinity" promptText="Selecione"
+                                                                     GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Situação"   styleClass="rotulo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbSituacao" maxWidth="Infinity" promptText="Rascunho, publicada ou arquivada"
+                                                                     GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Publicação" styleClass="rotulo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dpDataPublicacao" maxWidth="Infinity" promptText="dd/mm/aaaa"
+                                                                     GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Autor"      styleClass="rotulo" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtAutor" promptText="Nome de quem escreveu" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                        <CheckBox fx:id="chkDestaque" text="Exibir como destaque no topo do feed"
+                                                                     GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Label text="Resumo" styleClass="rotulo"/>
+                    <TextArea fx:id="txtResumo" prefRowCount="3" wrapText="true"
+                              promptText="Uma ou duas frases: aparece no cartão do feed"/>
+
+                    <Label text="Texto" styleClass="rotulo"/>
+                    <TextArea fx:id="txtTexto" prefRowCount="9" wrapText="true"
+                              promptText="Texto completo da notícia"/>
+
+                    <Label text="Imagem de capa" styleClass="rotulo"/>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <StackPane styleClass="capa"
+                                   minWidth="160" prefWidth="160" maxWidth="160"
+                                   minHeight="100" prefHeight="100" maxHeight="100">
+                            <Label fx:id="lblSemImagem" text="sem imagem" styleClass="capa-vazia"/>
+                            <ImageView fx:id="imgCapa" fitWidth="160" fitHeight="100" preserveRatio="true"/>
+                        </StackPane>
+                        <VBox spacing="6">
+                            <Button fx:id="btnEscolherImagem" text="Escolher imagem…" styleClass="secundario"
+                                    onAction="#onEscolherImagem"/>
+                            <Button fx:id="btnRemoverImagem" text="Remover imagem" styleClass="link"
+                                    onAction="#onRemoverImagem"/>
+                            <Label fx:id="lblImagem" text="Nenhum arquivo selecionado" styleClass="meta"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="barra-acoes" spacing="8" alignment="CENTER_RIGHT">
+            <padding><Insets top="10" right="24" bottom="10" left="24"/></padding>
+            <Label fx:id="lblMensagem" styleClass="meta"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnNovo"    text="Novo"    styleClass="secundario" onAction="#onNovo"/>
+            <Button fx:id="btnExcluir" text="Excluir" styleClass="perigo"     onAction="#onExcluir"/>
+            <Button fx:id="btnSalvar"  text="Salvar"  styleClass="primario"   onAction="#onSalvar"/>
+        </HBox>
+    </bottom>
+</BorderPane>

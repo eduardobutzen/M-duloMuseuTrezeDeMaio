@@ -1,0 +1,5 @@
+# Copie este arquivo para db.properties (mesma pasta) e preencha.
+# db.properties fica fora do git (.gitignore): a senha nunca vai para o GitHub.
+db.url=jdbc:mysql://localhost:3306/museu_noticias
+db.usuario=root
+db.senha=TROQUE_AQUI

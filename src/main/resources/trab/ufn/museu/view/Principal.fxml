@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="trab.ufn.museu.controller.PrincipalController"
+            styleClass="tela"
+            stylesheets="@../css/museu.css"
+            prefWidth="1100" prefHeight="720">
+
+    <top>
+        <HBox styleClass="barra-topo" alignment="CENTER_LEFT" spacing="6">
+            <padding><Insets top="10" right="16" bottom="10" left="20"/></padding>
+
+            <VBox alignment="CENTER_LEFT">
+                <Label text="Museu Treze de Maio" styleClass="marca"/>
+                <Label text="NOTÍCIAS" styleClass="marca-sub"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnFeed"       text="Feed"       styleClass="nav" onAction="#onFeed"/>
+            <Button fx:id="btnNoticias"   text="Notícias"   styleClass="nav" onAction="#onNoticias"/>
+            <Button fx:id="btnCategorias" text="Categorias" styleClass="nav" onAction="#onCategorias"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="areaConteudo">
+            <Label text="(área de conteúdo — o controller carrega as telas aqui)" styleClass="meta"/>
+        </StackPane>
+    </center>
+</BorderPane>

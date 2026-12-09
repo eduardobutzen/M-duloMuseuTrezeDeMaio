@@ -1,0 +1,277 @@
+.root {
+    -museu-fundo:        #f6f1ea;    -museu-superficie:   #ffffff;    -museu-borda:        #e3d9cd;
+    -museu-texto:        #2b211c;    -museu-texto-suave:  #6b5d54;
+    -museu-primaria:     #8a3b1e;    -museu-primaria-hover: #a24a28;
+    -museu-acento:       #c8932f;    -museu-topo:         #2b211c;
+    -museu-perigo:       #a12a2a;
+
+    -fx-accent: -museu-primaria;
+    -fx-focus-color: -museu-primaria;
+    -fx-faint-focus-color: #8a3b1e22;
+    -fx-selection-bar-non-focused: #e9dccd;
+
+    -fx-font-size: 13px;
+    -fx-text-fill: -museu-texto;
+    -fx-background-color: -museu-fundo;
+}
+
+.tela {
+    -fx-background-color: -museu-fundo;
+}
+
+.titulo-tela {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -museu-texto;
+}
+
+.secao {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -museu-texto;
+}
+
+.rotulo {
+    -fx-text-fill: -museu-texto-suave;
+    -fx-font-weight: bold;
+}
+
+.meta {
+    -fx-text-fill: -museu-texto-suave;
+    -fx-font-size: 12px;
+}
+
+.erro {
+    -fx-text-fill: -museu-perigo;
+}
+
+.sucesso {
+    -fx-text-fill: #2f6b3a;
+}
+
+.rolagem,
+.rolagem > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.painel {
+    -fx-background-color: -museu-superficie;
+    -fx-background-radius: 10;
+    -fx-border-color: -museu-borda;
+    -fx-border-radius: 10;
+}
+
+.barra-acoes {
+    -fx-background-color: -museu-superficie;
+    -fx-border-color: -museu-borda transparent transparent transparent;
+}
+
+.barra-topo {
+    -fx-background-color: -museu-topo;
+}
+
+.marca {
+    -fx-text-fill: #f6f1ea;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.marca-sub {
+    -fx-text-fill: -museu-acento;
+    -fx-font-size: 11px;
+}
+
+.nav {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e8ddd0;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+
+.nav:hover {
+    -fx-background-color: #ffffff1a;
+}
+
+.nav-ativo {
+    -fx-background-color: #ffffff26;
+    -fx-text-fill: #ffffff;
+}
+
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 7 16;
+    -fx-cursor: hand;
+}
+
+.primario {
+    -fx-background-color: -museu-primaria;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.primario:hover {
+    -fx-background-color: -museu-primaria-hover;
+}
+
+.secundario {
+    -fx-background-color: -museu-superficie;
+    -fx-border-color: -museu-borda;
+    -fx-border-radius: 6;
+    -fx-text-fill: -museu-texto;
+}
+
+.secundario:hover {
+    -fx-background-color: #f1e9df;
+}
+
+.perigo {
+    -fx-background-color: transparent;
+    -fx-border-color: -museu-perigo;
+    -fx-border-radius: 6;
+    -fx-text-fill: -museu-perigo;
+}
+
+.perigo:hover {
+    -fx-background-color: #a12a2a14;
+}
+
+.link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -museu-primaria;
+    -fx-padding: 4 0;
+    -fx-font-weight: bold;
+}
+
+.link:hover {
+    -fx-underline: true;
+}
+
+.text-field,
+.password-field,
+.text-area,
+.combo-box,
+.date-picker {
+    -fx-background-radius: 6;
+}
+
+.text-area .content {
+    -fx-background-color: -museu-superficie;
+}
+
+.fundo-login {
+    -fx-background-color: linear-gradient(to bottom right, #2b211c, #5a2a17);
+}
+
+.cartao-login {
+    -fx-background-color: -museu-superficie;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 24, 0, 0, 6);
+}
+
+.marca-login {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -museu-primaria;
+}
+
+.card {
+    -fx-background-color: -museu-superficie;
+    -fx-background-radius: 10;
+    -fx-border-color: -museu-borda;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+
+.card:hover {
+    -fx-border-color: -museu-acento;
+    -fx-effect: dropshadow(gaussian, rgba(43, 33, 28, 0.15), 12, 0, 0, 3);
+}
+
+.card-destaque {
+    -fx-border-color: -museu-acento;
+    -fx-border-width: 0 0 3 0;
+}
+
+.capa {
+    -fx-background-color: #e9dccd;
+    -fx-background-radius: 8;
+}
+
+.capa-vazia {
+    -fx-text-fill: #a8968a;
+    -fx-font-size: 11px;
+}
+
+.tag-categoria {
+    -fx-text-fill: -museu-primaria;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.tag-destaque {
+    -fx-background-color: -museu-acento;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-padding: 2 8;
+}
+
+.card-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -museu-texto;
+}
+
+.card-resumo {
+    -fx-text-fill: -museu-texto-suave;
+}
+
+.leitura-titulo {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -museu-texto;
+}
+
+.leitura-resumo {
+    -fx-font-size: 16px;
+    -fx-font-style: italic;
+    -fx-text-fill: -museu-texto-suave;
+}
+
+.leitura-texto {
+    -fx-font-size: 15px;
+    -fx-line-spacing: 4px;
+    -fx-text-fill: -museu-texto;
+}
+
+.table-view {
+    -fx-background-color: -museu-superficie;
+    -fx-border-color: -museu-borda;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.table-view .column-header,
+.table-view .column-header-background,
+.table-view .filler {
+    -fx-background-color: #f1e9df;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -museu-texto;
+    -fx-alignment: center-left;
+}
+
+.split-pane {
+    -fx-background-color: transparent;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: -museu-borda;
+    -fx-padding: 0 1 0 0;
+}

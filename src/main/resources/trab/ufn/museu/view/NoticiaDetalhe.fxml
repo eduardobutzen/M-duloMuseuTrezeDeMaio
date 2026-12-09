@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="trab.ufn.museu.controller.NoticiaDetalheController"
+            styleClass="tela"
+            stylesheets="@../css/museu.css"
+            prefWidth="1100" prefHeight="660">
+
+    <top>
+        <HBox alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="24" bottom="4" left="24"/></padding>
+            <Button fx:id="btnVoltar" text="← Voltar ao feed" styleClass="link" onAction="#onVoltar"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="rolagem">
+            <VBox alignment="TOP_CENTER">
+                <padding><Insets top="8" right="24" bottom="40" left="24"/></padding>
+
+                <VBox spacing="12" maxWidth="760">
+                    <Label fx:id="lblCategoria" text="EXPOSIÇÕES" styleClass="tag-categoria"/>
+                    <Label fx:id="lblTitulo" styleClass="leitura-titulo" wrapText="true"
+                           text="Nova exposição reúne fotografias dos clubes sociais negros de Santa Maria"/>
+                    <Label fx:id="lblAutorData" text="Por Ana Souza · publicada em 02/12/2026" styleClass="meta"/>
+
+                    <StackPane styleClass="capa" prefHeight="340" minHeight="340" maxHeight="340">
+                        <Label fx:id="lblSemImagem" text="sem imagem" styleClass="capa-vazia"/>
+                        <ImageView fx:id="imgCapa" fitWidth="760" fitHeight="340" preserveRatio="true"/>
+                    </StackPane>
+
+                    <Label fx:id="lblResumo" styleClass="leitura-resumo" wrapText="true"
+                           text="Acervo inédito apresenta registros das décadas de 1950 a 1980, cedidos por famílias da comunidade."/>
+                    <Separator/>
+                    <Label fx:id="lblTexto" styleClass="leitura-texto" wrapText="true"
+                           text="A exposição ocupa a sala principal do museu e reúne mais de oitenta fotografias que documentam bailes, reuniões e celebrações dos clubes sociais negros da cidade.&#10;&#10;O material foi digitalizado ao longo do último ano em parceria com as famílias, que também participaram da identificação das pessoas retratadas.&#10;&#10;A visitação é gratuita, de terça a sábado, das 9h às 17h."/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

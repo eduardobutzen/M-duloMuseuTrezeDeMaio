@@ -1,0 +1,15 @@
+# Credenciais reais (o exemplo db.properties.example vai para o git)
+db.properties
+
+# Maven
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+
+# Sistema
+.DS_Store
+*.log

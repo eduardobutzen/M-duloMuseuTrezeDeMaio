@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="trab.ufn.museu.controller.CardNoticiaController"
+      styleClass="card"
+      stylesheets="@../css/museu.css"
+      spacing="16" onMouseClicked="#onAbrir">
+    <padding><Insets top="12" right="16" bottom="12" left="12"/></padding>
+
+    <StackPane styleClass="capa"
+               minWidth="180" prefWidth="180" maxWidth="180"
+               minHeight="110" prefHeight="110" maxHeight="110">
+        <Label fx:id="lblSemImagem" text="sem imagem" styleClass="capa-vazia"/>
+        <ImageView fx:id="imgCapa" fitWidth="180" fitHeight="110" preserveRatio="true"/>
+    </StackPane>
+
+    <VBox spacing="4" HBox.hgrow="ALWAYS">
+        <Label fx:id="lblCategoria" text="EXPOSIÇÕES" styleClass="tag-categoria"/>
+        <Label fx:id="lblTitulo" text="Nova exposição reúne fotografias dos clubes sociais negros de Santa Maria"
+               styleClass="card-titulo" wrapText="true"/>
+        <Label fx:id="lblResumo" text="Acervo inédito apresenta registros das décadas de 1950 a 1980, cedidos por famílias da comunidade."
+               styleClass="card-resumo" wrapText="true"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label fx:id="lblAutorData" text="Por Ana Souza · 02/12/2026" styleClass="meta"/>
+    </VBox>
+</HBox>
