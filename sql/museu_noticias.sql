@@ -36,17 +36,17 @@ VALUES
 
 INSERT INTO noticia (titulo, resumo, texto, imagem, situacao, destaque, data_publicacao, autor, categoria_id)
 VALUES
-    ('Acervo recebe coleção de livros históricos',
-     'Doação reúne livros e documentos que registram a história da comunidade negra de Santa Maria.',
-     'O museu recebeu uma coleção de livros antigos, atas e publicações doadas por famílias da comunidade. O material passa por higienização e catalogação e ficará disponível para consulta de pesquisadores a partir do próximo semestre.',
+    ('Livros Históricos',
+     'Livros.',
+     'Teste',
      'imagens/livros-historicos.jpg', 'Publicada', FALSE, '2026-11-10', 'Vitor', 3),
-    ('Roda de conversa reúne memórias da comunidade',
-     'Encontro aberto convida moradores a compartilhar histórias, fotografias e lembranças da vida no bairro.',
-     'O museu promove uma roda de conversa com moradores e frequentadores para registrar memórias da comunidade negra santa-mariense. Os relatos e fotografias trazidos pelos participantes poderão integrar o acervo, com autorização das famílias. A participação é gratuita e aberta ao público.',
+    ('Teste',
+     'teste',
+     'Texto em elaboração: definir datas e vagas antes de publicar.',
      NULL, 'Publicada', TRUE, '2026-12-05', 'Vitor e Eduardo', 4),
     ('Horário especial no feriado',
-     'O museu estará fechado no feriado de 7 de setembro.',
-     'Em razão do feriado da Independência, o museu não abrirá no dia 7 de setembro. A visitação volta ao horário normal no dia seguinte, de terça a sábado.',
+     'Aviso sobre o funcionamento do museu no feriado.',
+     'Aviso já vencido, mantido como histórico.',
      'imagens/horario-feriado.jpg', 'Arquivada', FALSE, '2026-09-05', 'Eduardo', 2);
 
 SHOW TABLES;
