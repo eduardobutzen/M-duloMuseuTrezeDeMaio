@@ -4,11 +4,12 @@ db.properties
 # Maven
 target/
 
-# IDEs
+# IDEs e exportações
 .idea/
 *.iml
 .vscode/
 nbproject/private/
+out/
 
 # Sistema
 .DS_Store

@@ -30,7 +30,7 @@
 4. **Buscar** "livros", depois **Limpar**, depois **clicar no cartão** para abrir a notícia completa.
 5. Se der tempo: **excluir a categoria "Acervo"**. O sistema bloqueia porque ela tem notícia.
 
-**Plano B:** o vídeo `apresentacao/video-museo-painel.mp4`.
+**Plano B:** o vídeo `apresentacao/video-demonstracao.mp4`.
 
 ## Se o professor perguntar
 

@@ -40,7 +40,7 @@ A classe `Main` existe porque a JVM não inicia uma classe que estende `Applicat
 | `src/main/resources/trab/ufn/museu` | telas `.fxml` (`view`) e estilo (`css`) |
 | `sql/` | script de criação e carga inicial |
 | `imagens/` | capas das notícias de exemplo (o banco guarda o caminho relativo) |
-| `docs/` | ERS, DER, modelo lógico, casos de uso e protótipo |
-| `apresentacao/` | slides |
+| `docs/` | especificação de requisitos (PDF), diagramas e print do Scene Builder |
+| `apresentacao/` | slides (PDF), roteiro e vídeo de demonstração |
 
 O `db.properties` guarda a senha e fica fora do Git.
